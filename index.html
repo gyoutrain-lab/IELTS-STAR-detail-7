@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Master Band 9 IELTS Engine: Full Library</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f4f7f6; padding: 20px; line-height: 1.6; }
+        .app-container { max-width: 900px; margin: auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .stage { margin-bottom: 20px; padding: 15px; border-radius: 8px; border-left: 6px solid #2980b9; background: #fdfdfd; border: 1px solid #eee; }
+        .basic { color: #c0392b; font-weight: bold; background: #fff5f5; padding: 3px 6px; border-radius: 4px; }
+        .advanced { color: #27ae60; font-weight: bold; background: #e8f5e9; padding: 3px 6px; border-radius: 4px; }
+        .explanation { font-size: 0.85em; color: #444; background: #f0f4f8; padding: 10px; border-radius: 4px; margin-top: 10px; border-left: 4px solid #3498db; }
+        .voice-btn { cursor: pointer; background: #3498db; color: white; border: none; padding: 5px 10px; border-radius: 4px; margin: 5px 0; }
+        .nav-btn { padding: 15px 30px; cursor: pointer; background: #27ae60; color: white; border: none; border-radius: 5px; font-weight: bold; font-size: 1.1em; width: 100%; }
+        textarea { width: 100%; height: 50px; margin-top: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <h2 id="topic-header">Topic 1: Hometown</h2>
+    <div id="content-area"></div>
+    <button class="nav-btn" onclick="nextTopic()">Next Topic ➔</button>
+</div>
+
+<script>
+const data = [
+    { t: "1. Hometown", s: ["I lived there and saw it growing.", "The longitudinal urbanization of my hometown reflects deep demographic shifts and spatial transformation.", "Nominalization turns personal actions into objective professional observations."], ch: ["It is hard to keep the history.", "Notwithstanding heritage preservation efforts, the city continues to expand rapidly.", "'Notwithstanding' introduces a formal contrast between preservation and expansion."], a: ["I was living there and saw changes.", "While I was residing there, never had I witnessed such accelerated developmental momentum.", "Inversion adds formal gravity to your personal observation."], r: ["It is better for the future.", "It would be more accurate to conclude that this fosters long-term community resilience.", "Hedging presents your opinion as a reasoned, expert conclusion."] },
+    { t: "2. Work & Career", s: ["I like my job and I learn.", "The professional trajectory of my career emphasizes clinical excellence through longitudinal skill acquisition.", "Abstract nouns shift the focus from 'me' to the 'career' itself."], ch: ["It is hard work.", "Given the multifaceted complexity of workplace dynamics, adaptability is paramount.", "'Given' links your argument to complex professional contexts."], a: ["I was working and I saw things.", "While I was navigating my professional objectives, never had I attained such clinical depth.", "Inversion highlights the uniqueness of professional achievements."], r: ["It is good for my future.", "It would be more plausible to conclude that this focus fosters sustained career longevity.", "Hedging maintains a professional, measured tone."] },
+    { t: "3. Education", s: ["I study hard at school.", "The academic pursuit of my discipline prioritizes rigorous evidence-based practice and intellectual discovery.", "Nominalization frames your studies as a formal research discipline."], ch: ["It is hard to learn everything.", "Considering the complexity of pedagogical frameworks, lifelong learning is essential.", "Complex conjunctions demonstrate an ability to weigh multiple factors."], a: ["I was studying and reading.", "While I was engaging in inquiry, never had I encountered more challenging intellectual paradigms.", "Inversion signals high-level intellectual commitment."], r: ["It makes me smarter.", "It would be more significant to conclude that this approach fosters professional mastery.", "Hedging adds authority to your academic judgment."] },
+    { t: "4. Technology", s: ["I use my phone every day.", "The rapid integration of advanced digital technologies fundamentally revolutionizes contemporary workflow efficiency.", "Moving from 'I use' to 'integration' creates a systemic, expert observation."], ch: ["It is hard to learn new tools.", "Insofar as the complexity of global connectivity is concerned, digital literacy is an indispensable requirement.", "'Insofar as' provides a sophisticated logical framework for your point."], a: ["I was using my computer.", "While I was utilizing these tools, never had I optimized my tasks with such surgical precision.", "Inversion emphasizes the precision of your workflow."], r: ["It makes work faster.", "It would be more analytical to conclude that this transition fosters systemic innovation.", "Hedging creates a calm, analytical professional tone."] },
+    { t: "5. Health & Fitness", s: ["I exercise to stay healthy.", "The prioritization of personal wellness mandates a lifestyle characterized by preventative care.", "Framing health as 'prioritization' sounds like a clinical recommendation."], ch: ["It is hard to be consistent.", "Notwithstanding the complexity of maintaining physical conditioning, consistency remains key.", "Notwithstanding highlights the difficulty of the process versus the necessity."], a: ["I was training at the gym.", "While I was training consistently, never had I prioritized my holistic well-being with such commitment.", "Inversion highlights disciplined commitment."], r: ["It makes me stronger.", "It would be more prudent to conclude that this lifestyle fosters sustained performance.", "Hedging makes your advice sound expert and reasoned."] },
+    { t: "6. Travel & Culture", s: ["I travel to see new places.", "Cultural immersion experiences serve to significantly broaden one's global perspectives and awareness.", "Nominalization makes the travel 'experience' the focus, not just the action."], ch: ["It is hard to understand others.", "Given the complexity of cross-cultural communication, travel is an effective medium for learning.", "Using 'Given' links your travel experience to global communication standards."], a: ["I was traveling around.", "While I was navigating diverse environments, never had I encountered such profound cultural diversity.", "Inversion creates a sense of wonder and formal engagement."], r: ["It is a good experience.", "It would be more insightful to conclude that this fosters global empathy.", "Hedging turns a simple feeling into a thoughtful, global observation."] },
+    { t: "7. Environment", s: ["We must save the earth.", "The strategic preservation of natural habitats is crucial for long-term resource optimization.", "Nominalization focuses on 'strategic preservation' rather than simple emotion."], ch: ["It is hard to stop pollution.", "Considering the complexity of climate action, collective responsibility is the only path forward.", "Complex conjunctions frame the environment as a professional, collective issue."], a: ["I was helping the planet.", "While I was advocating for sustainable practices, never had I supported such impactful conservation efforts.", "Inversion lends weight to your advocacy work."], r: ["It is good for the future.", "It would be more substantiated to conclude that this fosters long-term viability.", "Hedging adds academic credibility to your environmental stance."] },
+    { t: "8. Hobbies", s: ["I have fun with my hobbies.", "The cultivation of creative hobbies involves complex problem-solving and continuous skill enhancement.", "Focusing on 'cultivation' elevates a hobby into a skill-building process."], ch: ["It is hard to be good at them.", "Reflecting on the complexity of skill development, the process is intrinsically rewarding.", "Reflecting on... provides a structured, logical way to present your hobby."], a: ["I was practicing my hobby.", "While I was dedicating time to this pursuit, never had I refined my capabilities with such intent.", "Inversion signals dedicated, goal-oriented practice."], r: ["It makes me happy.", "It would be more appropriate to conclude that this practice fosters personal growth.", "Hedging presents happiness as a measurable outcome."] },
+    { t: "9. Future Goals", s: ["I plan to succeed.", "The strategic formulation of long-term objectives is essential for achieving professional mobility.", "Formulating objectives sounds far more professional than 'planning to succeed'."], ch: ["It is hard to plan ahead.", "Notwithstanding the complexity of career transitions, I have developed a comprehensive roadmap.", "Notwithstanding contrasts the difficulty of the market with your proactive plan."], a: ["I was thinking about my goals.", "While I was envisioning my future, never had I cultivated a more disciplined vision.", "Inversion highlights your professional maturity."], r: ["It is a good plan.", "It would be more strategic to conclude that this fosters long-term stability.", "Hedging frames your goal as a strategic, expert choice."] },
+    { t: "10. Media & News", s: ["I read news every day.", "The critical interpretation of contemporary media highlights the importance of analyzing information flows.", "Interpretation is a more academic, active process than 'reading'."], ch: ["It is hard to find the truth.", "Given the complexity of source verification, extreme vigilance is required.", "Given frames the media issue as a verification challenge."], a: ["I was watching the news.", "While I was analyzing current events, never had I evaluated discourse with such analytical precision.", "Inversion emphasizes your analytical skill."], r: ["It helps me know more.", "It would be more objective to conclude that this fosters greater clarity.", "Hedging makes your media consumption look like a critical, objective task."] }
+];
+
+let idx = 0;
+function nextTopic() { idx = (idx + 1) % data.length; render(); }
+
+function render() {
+    document.getElementById('topic-header').innerText = data[idx].t;
+    let html = "";
+    const sections = ["1. Scene (Nominalization)", "2. Challenge (Complex Conjunction)", "3. Action (Inversion)", "4. Impact (Academic Hedging)"];
+    const keys = ['s', 'ch', 'a', 'r'];
+    keys.forEach((k, i) => {
+        html += `<div class="stage"><h3>${sections[i]}</h3>
+                 <p>Basic: <span class="basic">${data[idx][k][0]}</span></p>
+                 <p>Band 9: <span class="advanced">${data[idx][k][1]}</span></p>
+                 <div class="explanation"><strong>Why:</strong> ${data[idx][k][2]}</div>
+                 <button class="voice-btn" onclick="startDictation('${k}')">🎤 Dictate</button>
+                 <textarea id="${k}"></textarea></div>`;
+    });
+    document.getElementById('content-area').innerHTML = html;
+}
+
+function startDictation(id) {
+    const rec = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+    rec.lang = 'en-US';
+    rec.onresult = (e) => { document.getElementById(id).value = e.results[0][0].transcript; };
+    rec.start();
+}
+render();
+</script>
+</body>
+</html>
